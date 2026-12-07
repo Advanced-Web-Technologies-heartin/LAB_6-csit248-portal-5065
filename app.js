@@ -77,3 +77,62 @@ registrationForm.addEventListener("submit", function(event) {
 });
 
 console.log("A85204925065");
+
+
+const nameCounter = document.getElementById("name-counter");
+const cityMessage = document.getElementById("city-message");
+
+fullName.maxLength = 25;
+
+function isFieldValid(field) {
+    if (field === fullName) {
+        return field.value.trim() !== "";
+    }
+
+    if (field === email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value);
+    }
+
+    if (field === phone) {
+        return /^\d{9}$/.test(field.value);
+    }
+
+    if (field === password) {
+        return field.value.length >= 7;
+    }
+
+    if (field === confirmPassword) {
+        return field.value !== "" && field.value === password.value;
+    }
+
+    if (field === city) {
+        return field.value !== "";
+    }
+
+    return true;
+}
+
+const fields = [
+    fullName,
+    email,
+    phone,
+    password,
+    confirmPassword,
+    city
+];
+
+fields.forEach(function(field) {
+    field.addEventListener("blur", function() {
+        field.classList.toggle("invalid", !isFieldValid(field));
+    });
+});
+
+fullName.addEventListener("keyup", function() {
+    const remaining = 25 - fullName.value.length;
+
+    nameCounter.textContent = remaining + " characters left";
+});
+
+city.addEventListener("change", function() {
+    cityMessage.textContent = "You chose " + city.value;
+});
