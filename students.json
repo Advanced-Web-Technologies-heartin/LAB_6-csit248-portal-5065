@@ -1,0 +1,27 @@
+[
+    {
+        "name": "Ali Karimov",
+        "marks": 38,
+        "city": "Tashkent"
+    },
+    {
+        "name": "Madina Saidova",
+        "marks": 82,
+        "city": "Samarkand"
+    },
+    {
+        "name": "Azizbek Umarov",
+        "marks": 56,
+        "city": "Bukhara"
+    },
+    {
+        "name": "Malika Rustamova",
+        "marks": 91,
+        "city": "Tashkent"
+    },
+    {
+        "name": "Xisrav Aslonov",
+        "marks": 64,
+        "city": "Tashkent"
+    }
+]

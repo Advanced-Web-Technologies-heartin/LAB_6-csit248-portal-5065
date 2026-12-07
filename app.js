@@ -136,3 +136,65 @@ fullName.addEventListener("keyup", function() {
 city.addEventListener("change", function() {
     cityMessage.textContent = "You chose " + city.value;
 });
+
+
+const studentsTable = document.getElementById("students-table");
+const boardMessage = document.getElementById("board-message");
+
+async function loadStudents() {
+    try {
+        const response = await fetch("students.json");
+
+        if (!response.ok) {
+            throw new Error("Could not load students.json");
+        }
+
+        const students = await response.json();
+
+        displayStudents(students);
+
+    } catch (error) {
+        boardMessage.textContent = "Error loading student data.";
+    }
+}
+
+function grade(marks) {
+    if (marks < 45) {
+        return "Fail";
+    } else if (marks >= 75) {
+        return "Distinction";
+    } else {
+        return "Pass";
+    }
+}
+
+function displayStudents(students) {
+    studentsTable.textContent = "";
+
+    students.forEach(function(student) {
+        const row = document.createElement("tr");
+
+        const nameCell = document.createElement("td");
+        nameCell.textContent = student.name;
+
+        const marksCell = document.createElement("td");
+        marksCell.textContent = student.marks;
+
+        const cityCell = document.createElement("td");
+        cityCell.textContent = student.city;
+
+        const gradeCell = document.createElement("td");
+        gradeCell.textContent = grade(student.marks);
+
+        row.appendChild(nameCell);
+        row.appendChild(marksCell);
+        row.appendChild(cityCell);
+        row.appendChild(gradeCell);
+
+        studentsTable.appendChild(row);
+    });
+}
+
+if (studentsTable !== null) {
+    loadStudents();
+}
